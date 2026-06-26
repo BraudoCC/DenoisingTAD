@@ -1,0 +1,37 @@
+# PatchTST baseline experiment config
+experiment:
+  name: "PatchTST_baseline"
+  model: "PatchTST"
+  processed_dir: "contamination_analysis/processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/PatchTST"
+  device: "cpu"
+
+data:
+  seq_len: 64
+  stride: 1
+  batch_size: 64
+  test_batch_size: 128
+  num_workers: 0
+
+training:
+  epochs: 30
+  early_stopping: true       # enable train-loss-based early stopping
+  patience: 3                 # patience for early stopping (only used when early_stopping=true)
+
+model:
+  lr: 0.0001
+  d_model: 32
+  n_heads: 4
+  d_ff: 64
+  dropout: 0.1
+  factor: 3
+  activation: "gelu"
+  e_layers: 1
+  patch_len: 8
+  stride: 4
+  features: "M"
+  lradj: "type1"
+
+# Set to a small number for testing, or null to run all
+max_datasets: null
