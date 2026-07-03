@@ -266,7 +266,7 @@ def run_on_dataset(dataset_name, processed_dir, args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--processed_dir', type=str, default='contamination_analysis/processed_u')
+    parser.add_argument('--processed_dir', type=str, default='processed_u')
     parser.add_argument('--target_file', type=str, default='target_datasets.txt')
     parser.add_argument('--output_dir', type=str, default='baselines/results/error_predictor')
     parser.add_argument('--max_datasets', type=int, default=3)

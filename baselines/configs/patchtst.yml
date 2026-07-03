@@ -2,7 +2,7 @@
 experiment:
   name: "PatchTST_baseline"
   model: "PatchTST"
-  processed_dir: "contamination_analysis/processed_u"
+  processed_dir: "processed_u"
   target_file: "target_datasets.txt"
   output_dir: "baselines/results/PatchTST"
   device: "cuda"

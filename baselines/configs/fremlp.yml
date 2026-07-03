@@ -3,7 +3,7 @@
 experiment:
   name: "FreMLP_baseline"
   model: "FreMLP"
-  processed_dir: "contamination_analysis/processed_u"
+  processed_dir: "processed_u"
   target_file: "target_datasets.txt"
   output_dir: "baselines/results/FreMLP"
   device: "cuda"

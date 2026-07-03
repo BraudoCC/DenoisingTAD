@@ -2,7 +2,7 @@
 experiment:
   name: "FITS_baseline"
   model: "FITS"
-  processed_dir: "contamination_analysis/processed_u"
+  processed_dir: "processed_u"
   target_file: "target_datasets.txt"
   output_dir: "baselines/results/FITS"
   device: "cuda"

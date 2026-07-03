@@ -29,7 +29,7 @@ from baselines.models.PatchTST import PatchTST
 
 def main():
     parser = argparse.ArgumentParser(description='Loss function comparison')
-    parser.add_argument('--processed_dir', type=str, default='contamination_analysis/processed_u')
+    parser.add_argument('--processed_dir', type=str, default='processed_u')
     parser.add_argument('--target_file', type=str, default='target_datasets.txt')
     parser.add_argument('--output_dir', type=str, default='baselines/results/loss_comparison')
     parser.add_argument('--loss_names', type=str, default='mse,smooth,smooth2,tv,freq')

@@ -63,7 +63,7 @@ def measure_loss_scale(x, x_hat):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--processed_dir', type=str, default='contamination_analysis/processed_u')
+    parser.add_argument('--processed_dir', type=str, default='processed_u')
     parser.add_argument('--dataset', type=str, default='001_NAB_id_1_Facility_tr_1007_1st_2014')
     parser.add_argument('--seq_len', type=int, default=64)
     parser.add_argument('--batch_size', type=int, default=64)
