@@ -23,6 +23,20 @@ from baselines.torch_utils import (
     adjust_learning_rate,
     get_device,
 )
+from baselines.losses import (
+    reconstruction_smooth_loss,
+    reconstruction_second_order_smooth_loss,
+    tv_smooth_loss,
+    frequency_smooth_score_loss,
+)
+
+_LOSS_FN_MAP = {
+    "mse": None,
+    "smooth": reconstruction_smooth_loss,
+    "smooth2": reconstruction_second_order_smooth_loss,
+    "tv": tv_smooth_loss,
+    "freq": frequency_smooth_score_loss,
+}
 
 
 class TriangularCausalMask:
@@ -325,6 +339,8 @@ class PatchTST:
         e_layers: int = 3,
         patch_len: int = 16,
         stride: int = 8,
+        loss_name: str = "mse",
+        loss_lam: float = 0.1,
         use_cuda: bool = True,
     ):
         super().__init__()
@@ -339,6 +355,8 @@ class PatchTST:
         self.features = features
         self.lradj = lradj
         self.validation_size = validation_size
+        self.loss_name = loss_name
+        self.loss_lam = loss_lam
 
         self.__anomaly_score = None
         self.y_hats = None
@@ -386,7 +404,13 @@ class PatchTST:
 
                 batch_x = batch_x.float().to(self.device)
                 outputs = self.model(batch_x)
-                loss = self.criterion(outputs, batch_x)
+
+                if self.loss_name == "mse":
+                    loss = self.criterion(outputs, batch_x)
+                else:
+                    loss_fn = _LOSS_FN_MAP[self.loss_name]
+                    result = loss_fn(batch_x, outputs, lam=self.loss_lam)
+                    loss = result[0] if isinstance(result, tuple) else result
 
                 loss.backward()
                 self.model_optim.step()

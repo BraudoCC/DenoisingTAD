@@ -1,0 +1,32 @@
+# TimesNet baseline experiment config
+experiment:
+  name: "TimesNet_baseline"
+  model: "TimesNet"
+  processed_dir: "contamination_analysis/processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/TimesNet"
+  device: "cuda"
+
+data:
+  seq_len: 64
+  stride: 1
+  batch_size: 64
+  test_batch_size: 128
+  num_workers: 0
+
+training:
+  epochs: 30
+  early_stopping: true
+  patience: 3
+
+model:
+  lr: 0.0001
+  d_model: 8
+  d_ff: 16
+  dropout: 0.1
+  activation: "gelu"
+  e_layers: 1
+  features: "M"
+  lradj: "type1"
+
+max_datasets: null

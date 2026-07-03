@@ -8,7 +8,9 @@ import argparse
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use('Agg')
+# 仅在非 notebook 环境设置 Agg 后端，避免覆盖 %matplotlib inline
+if 'inline' not in matplotlib.get_backend():
+    matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 
@@ -312,8 +314,10 @@ def visualize_dataset(result_dir, dataset_name, output_dir):
 
 def main():
     parser = argparse.ArgumentParser(description='生成诊断可视化')
-    parser.add_argument('--result_dir', type=str, default='baselines/results/PatchTST')
-    parser.add_argument('--dataset', type=str, default=None)
+    parser.add_argument('--result_dir', type=str, default='baselines/results/PatchTST',
+                        help='模型结果目录，如 baselines/results/PatchTST 或 baselines/results/FreMLP')
+    parser.add_argument('--dataset', type=str, default=None,
+                        help='指定单个数据集名称，不指定则处理结果目录下所有数据集')
     args = parser.parse_args()
 
     result_dir = args.result_dir

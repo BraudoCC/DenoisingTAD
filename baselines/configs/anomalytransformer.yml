@@ -1,0 +1,28 @@
+# AnomalyTransformer baseline experiment config
+experiment:
+  name: "AnomalyTransformer_baseline"
+  model: "AnomalyTransformer"
+  processed_dir: "contamination_analysis/processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/AnomalyTransformer"
+  device: "cuda"
+
+data:
+  seq_len: 64
+  stride: 1
+  batch_size: 128
+  test_batch_size: 256
+  num_workers: 0
+
+training:
+  epochs: 10
+  early_stopping: false
+  patience: 7
+
+model:
+  lr: 0.0001
+  k: 3
+  features: "M"
+  lradj: "type1"
+
+max_datasets: null

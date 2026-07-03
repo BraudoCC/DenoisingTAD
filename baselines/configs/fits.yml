@@ -1,0 +1,30 @@
+# FITS baseline experiment config
+experiment:
+  name: "FITS_baseline"
+  model: "FITS"
+  processed_dir: "contamination_analysis/processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/FITS"
+  device: "cuda"
+
+data:
+  seq_len: 64
+  stride: 1
+  batch_size: 64
+  test_batch_size: 128
+  num_workers: 0
+
+training:
+  epochs: 30
+  early_stopping: true
+  patience: 3
+
+model:
+  lr: 0.001
+  cut_freq: 5
+  dsr: 4
+  individual: true
+  features: "M"
+  lradj: "type1"
+
+max_datasets: null
