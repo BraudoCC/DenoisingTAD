@@ -1,0 +1,28 @@
+# TSPulse baseline experiment config
+# Zero-shot masked autoencoder (no training needed)
+experiment:
+  name: "TSPulse_baseline"
+  model: "TSPulse"
+  processed_dir: "processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/TSPulse"
+  device: "cuda"
+
+data:
+  seq_len: 512
+  stride: 1
+  batch_size: 64
+  test_batch_size: 128
+  num_workers: 0
+
+training:
+  epochs: 1
+  early_stopping: false
+  patience: 0
+
+model:
+  features: "M"
+  lradj: "type1"
+  score_mode: "combined"
+
+max_datasets: null

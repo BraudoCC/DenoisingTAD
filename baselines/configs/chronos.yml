@@ -1,0 +1,27 @@
+# Chronos baseline experiment config
+# Zero-shot forecast-based anomaly detection (no training)
+experiment:
+  name: "Chronos_baseline"
+  model: "Chronos"
+  processed_dir: "processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/Chronos"
+  device: "cuda"
+
+data:
+  seq_len: 64
+  stride: 1
+  batch_size: 32
+  test_batch_size: 64
+  num_workers: 0
+
+training:
+  epochs: 1
+  early_stopping: false
+  patience: 0
+
+model:
+  features: "M"
+  lradj: "type1"
+
+max_datasets: null

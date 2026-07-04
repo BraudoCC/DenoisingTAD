@@ -1,0 +1,30 @@
+# MOMENT baseline experiment config
+# Requires tsb-ad conda environment: conda activate tsb-ad
+experiment:
+  name: "MOMENT_baseline"
+  model: "MOMENT"
+  processed_dir: "processed_u"
+  target_file: "target_datasets.txt"
+  output_dir: "baselines/results/MOMENT"
+  device: "cuda"
+
+data:
+  seq_len: 512
+  stride: 1
+  batch_size: 4
+  test_batch_size: 8
+  num_workers: 0
+
+training:
+  epochs: 10
+  early_stopping: true
+  patience: 3
+
+model:
+  lr: 0.0001
+  features: "M"
+  lradj: "type1"
+  freeze_encoder: true
+  freeze_embedder: true
+
+max_datasets: null

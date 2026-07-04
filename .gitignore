@@ -222,3 +222,5 @@ __marimo__/
 *.png
 *.npy
 *.json
+
+ltsm_repos/
